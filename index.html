@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClariCall — Llamadas claras, sin configuración</title>
+
+  <!-- TailwindCSS CDN (requerido) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <meta name="description" content="ClariCall mejora automáticamente la claridad de la voz en llamadas para personas mayores con pérdida auditiva, sin apps ni configuraciones." />
+
+  <style>
+    /* Pequeños ajustes para suavizar el render en algunos navegadores */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-[#140806] text-amber-50 antialiased">
+  <!-- Top bar -->
+  <header class="sticky top-0 z-50 border-b border-orange-200/15 bg-[#140806]/75 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-orange-200/10 ring-1 ring-orange-200/20">
+          <!-- simple icon -->
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12c0-4.418 3.582-8 8-8s8 3.582 8 8"></path>
+            <path d="M7 12a5 5 0 0 1 10 0"></path>
+            <path d="M10 12a2 2 0 0 1 4 0"></path>
+            <path d="M12 12v8"></path>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="text-sm font-semibold tracking-tight">ClariCall</div>
+          <div class="text-xs text-amber-100/70">Voice Clarity Auto-Boost</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm text-amber-100/90 md:flex">
+        <a href="#problema" class="hover:text-white">El problema</a>
+        <a href="#solucion" class="hover:text-white">La solución</a>
+        <a href="#como-funciona" class="hover:text-white">Cómo funciona</a>
+        <a href="#para-quien" class="hover:text-white">Para quién</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#contacto" class="hidden rounded-xl bg-gradient-to-r from-orange-200 to-amber-200 px-4 py-2 text-sm font-semibold text-[#140806] hover:from-orange-100 hover:to-amber-100 md:inline-flex">
+          Pedir info
+        </a>
+
+        <button id="mobileMenuBtn" class="inline-flex items-center justify-center rounded-xl bg-orange-200/10 px-3 py-2 text-sm font-semibold ring-1 ring-orange-200/20 hover:bg-white/15 md:hidden" aria-label="Abrir menú">
+          Menú
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden border-t border-orange-200/15 bg-[#140806]/95">
+      <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+        <div class="grid gap-2 text-sm">
+          <a href="#problema" class="rounded-lg px-3 py-2 hover:bg-orange-200/10">El problema</a>
+          <a href="#solucion" class="rounded-lg px-3 py-2 hover:bg-orange-200/10">La solución</a>
+          <a href="#como-funciona" class="rounded-lg px-3 py-2 hover:bg-orange-200/10">Cómo funciona</a>
+          <a href="#para-quien" class="rounded-lg px-3 py-2 hover:bg-orange-200/10">Para quién</a>
+          <a href="#faq" class="rounded-lg px-3 py-2 hover:bg-orange-200/10">FAQ</a>
+          <a href="#contacto" class="mt-1 rounded-lg bg-white px-3 py-2 font-semibold text-[#140806] hover:from-orange-100 hover:to-amber-100">Pedir información</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top">
+    <section class="relative overflow-hidden">
+      <!-- Background image -->
+      <div class="absolute inset-0">
+        <img
+          src="https://img.freepik.com/free-photo/sad-elder-man-home_23-2149403959.jpg"
+          alt="Persona mayor en casa"
+          class="h-full w-full object-cover opacity-25"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#140806] via-[#140806]/65 to-[#140806]"></div>
+        <div class="absolute -top-24 left-1/2 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-orange-500/18 blur-3xl"></div>
+        <div class="absolute top-10 right-10 h-56 w-56 rounded-full bg-amber-400/12 blur-3xl"></div>
+        <div class="absolute -bottom-24 left-1/4 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-rose-500/12 blur-3xl"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p class="inline-flex items-center gap-2 rounded-full bg-orange-200/10 px-4 py-1.5 text-xs font-semibold text-amber-100/90 ring-1 ring-orange-200/20">
+              <span class="inline-block h-2 w-2 rounded-full bg-orange-400"></span>
+              Cero líos · Cero menús · Cero “configurar”
+            </p>
+
+            <h1 class="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              Que las llamadas vuelvan a ser fáciles. <span class="text-orange-300">De verdad.</span>
+            </h1>
+
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-amber-100/90 sm:text-lg">
+              <span class="font-semibold text-white">ClariCall</span> es un teléfono hecho con cariño para personas mayores que <span class="font-semibold text-white">oyen, pero les cuesta entender</span>. Realza la voz y reduce el ruido automáticamente para que hablar sea más cómodo, <span class="font-semibold text-white">sin apps, sin Bluetooth y sin líos</span>.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#contacto" class="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-orange-200 to-amber-200 px-6 py-3 text-sm font-semibold text-[#140806] hover:from-orange-100 hover:to-amber-100">
+                Quiero que me contéis más
+                <svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14"></path>
+                  <path d="M13 5l7 7-7 7"></path>
+                </svg>
+              </a>
+              <a href="#como-funciona" class="inline-flex items-center justify-center rounded-2xl bg-orange-200/10 px-6 py-3 text-sm font-semibold text-white ring-1 ring-orange-200/20 hover:bg-white/15">
+                Verlo en 30 segundos
+              </a>
+            </div>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-orange-200/15">
+                <div class="text-sm font-semibold text-white">Clarity Auto-Boost</div>
+                <div class="mt-1 text-xs text-amber-100/70">Realce de voz + reducción de ruido</div>
+              </div>
+              <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-orange-200/15">
+                <div class="text-sm font-semibold text-white">Cero fricción</div>
+                <div class="mt-1 text-xs text-amber-100/70">Sin apps, sin Bluetooth, sin menús</div>
+              </div>
+              <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-orange-200/15">
+                <div class="text-sm font-semibold text-white">Más autonomía</div>
+                <div class="mt-1 text-xs text-amber-100/70">Menos “repítemelo” y menos dependencia</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero side card -->
+          <div class="relative">
+            <div class="rounded-3xl bg-white/5 p-6 ring-1 ring-orange-200/15 backdrop-blur">
+              <div class="flex items-start gap-4">
+                <div class="rounded-2xl bg-orange-500/18 p-3 ring-1 ring-orange-500/25">
+                  <svg class="h-6 w-6 text-orange-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 6v6l4 2"></path>
+                    <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="text-lg font-semibold text-white">Se nota desde la primera llamada</h2>
+                  <p class="mt-2 text-sm leading-relaxed text-amber-100/90">
+                    Aquí no hay que “aprender” nada. Es como el teléfono de siempre: <span class="font-semibold text-white">descolgar, hablar y escuchar</span>… pero con la voz mucho más limpia.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 overflow-hidden rounded-2xl ring-1 ring-orange-200/15">
+                <img
+                  src="https://img.freepik.com/free-photo/senior-caucasian-man-using-mobile-phone-cafe-ourdoors_53876-42816.jpg"
+                  alt="Persona mayor usando teléfono"
+                  class="h-56 w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-orange-200/15">
+                  <div class="text-xs font-semibold text-amber-100/90">Ideal para</div>
+                  <div class="mt-1 text-sm font-semibold text-white">Llamadas con familia</div>
+                  <div class="mt-1 text-xs text-amber-100/70">sin estrés ni repetición constante</div>
+                </div>
+                <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-orange-200/15">
+                  <div class="text-xs font-semibold text-amber-100/90">Crítico en</div>
+                  <div class="mt-1 text-sm font-semibold text-white">Médico / banco / gestiones</div>
+                  <div class="mt-1 text-xs text-amber-100/70">cuando “no entender” bloquea todo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-orange-400/10 blur-3xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problema" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h2 class="text-3xl font-semibold tracking-tight text-white">Lo que pasa en la vida real</h2>
+          <p class="mt-4 text-amber-100/90">
+            A mucha gente mayor le ocurre lo mismo: la llamada se vuelve difícil porque <span class="font-semibold text-white">la voz no se entiende bien</span>. Y cuando una solución pide apps, menús o configuraciones… se acaba dejando en un cajón.
+          </p>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-orange-200/15">
+              <div class="text-sm font-semibold text-white">“Oigo, pero no entiendo.”</div>
+              <div class="mt-2 text-sm text-amber-100/70">
+                El ruido, la distorsión y la reverberación hacen que las palabras se mezclen.
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-orange-200/15">
+              <div class="text-sm font-semibold text-white">“No quiero apps.”</div>
+              <div class="mt-2 text-sm text-amber-100/70">
+                Bluetooth, menús, suscripciones… demasiada fricción para el día a día.
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-orange-200/15">
+              <div class="text-sm font-semibold text-white">Aislamiento</div>
+              <div class="mt-2 text-sm text-amber-100/70">
+                Se evitan llamadas y gestiones, aumentando la dependencia familiar.
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-orange-200/15">
+              <div class="text-sm font-semibold text-white">Frustración familiar</div>
+              <div class="mt-2 text-sm text-amber-100/70">
+                Hijos/cuidadores acaban haciendo de “soporte técnico” y de intermediarios.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-3xl ring-1 ring-orange-200/15">
+          <img
+            src="https://img.freepik.com/free-photo/modern-elderly-woman-living-city_23-2148956480.jpg"
+            alt="Persona mayor en entorno urbano"
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#140806]/70 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#140806]/60 p-4 ring-1 ring-orange-200/15 backdrop-blur">
+            <p class="text-sm text-amber-50">
+              <span class="font-semibold">ClariCall</span> está diseñado para integrarse en el hábito existente:
+              <span class="text-amber-100/90">llamar como siempre, entender mejor sin aprender nada nuevo.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solucion" class="border-y border-orange-200/15 bg-white/5">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-semibold tracking-tight text-white">La solución: voz más clara, sin complicaciones</h2>
+          <p class="mt-4 text-amber-100/90">
+            ClariCall usa un sistema de mejora de voz que <span class="font-semibold text-white">prioriza el habla</span> y reduce el ruido de fondo. Lo mejor: no tienes que tocar nada. Entras en la llamada y ya está.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <div class="rounded-3xl bg-[#140806]/45 p-6 ring-1 ring-orange-200/15">
+            <div class="flex items-center gap-3">
+              <div class="rounded-2xl bg-orange-500/18 p-3 ring-1 ring-orange-500/25">
+                <svg class="h-6 w-6 text-orange-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12h3l3-8 4 16 3-8h5"></path>
+                </svg>
+              </div>
+              <div class="text-lg font-semibold text-white">Voice Isolation</div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-amber-100/90">
+              Detecta la voz y reduce elementos que “ensucian” la llamada (ruido, distorsión, reverberación).
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-[#140806]/45 p-6 ring-1 ring-orange-200/15">
+            <div class="flex items-center gap-3">
+              <div class="rounded-2xl bg-orange-200/10 p-3 ring-1 ring-orange-200/20">
+                <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20h9"></path>
+                  <path d="M12 4h9"></path>
+                  <path d="M4 9h16"></path>
+                  <path d="M4 15h16"></path>
+                </svg>
+              </div>
+              <div class="text-lg font-semibold text-white">Cero menús</div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-amber-100/90">
+              Sin app. Sin Bluetooth. Sin configuración. Se usa como el teléfono de siempre.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-[#140806]/45 p-6 ring-1 ring-orange-200/15">
+            <div class="flex items-center gap-3">
+              <div class="rounded-2xl bg-rose-500/18 p-3 ring-1 ring-rose-500/25">
+                <svg class="h-6 w-6 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21l-5-3-5 3V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16Z"></path>
+                </svg>
+              </div>
+              <div class="text-lg font-semibold text-white">Más autonomía</div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-amber-100/90">
+              Menos repetición, menos vergüenza, menos dependencia para gestiones importantes.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 rounded-3xl bg-[#140806]/45 p-6 ring-1 ring-orange-200/15">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p class="text-sm font-semibold text-amber-100/90">La promesa (simple y clara)</p>
+              <p class="mt-1 text-lg font-semibold text-white">
+                “Llamadas más claras desde el primer minuto, sin aprender nada nuevo.”
+              </p>
+            </div>
+            <a href="#contacto" class="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-orange-200 to-amber-200 px-6 py-3 text-sm font-semibold text-[#140806] hover:from-orange-100 hover:to-amber-100">
+              Solicitar demo / piloto
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="como-funciona" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2 lg:grid-cols-2 lg:items-start">
+        <div>
+          <h2 class="text-3xl font-semibold tracking-tight text-white">Cómo funciona (sin misterio)</h2>
+          <p class="mt-4 text-amber-100/90">
+            La idea es sencilla: <span class="font-semibold text-white">llamas como siempre</span> y, al otro lado, la voz llega más limpia para que entender sea más fácil.
+          </p>
+
+          <ol class="mt-8 space-y-4">
+            <li class="rounded-3xl bg-white/5 p-5 ring-1 ring-orange-200/15">
+              <div class="flex items-start gap-4">
+                <div class="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-orange-500/18 font-semibold text-orange-200 ring-1 ring-orange-500/25">1</div>
+                <div>
+                  <div class="text-sm font-semibold text-white">El usuario usa el teléfono “normal”</div>
+                  <p class="mt-2 text-sm text-amber-100/90">
+                    Descolgar y hablar, sin ajustes. (Este punto es clave para mayores con baja competencia digital).
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="rounded-3xl bg-white/5 p-5 ring-1 ring-orange-200/15">
+              <div class="flex items-start gap-4">
+                <div class="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-orange-500/18 font-semibold text-orange-200 ring-1 ring-orange-500/25">2</div>
+                <div>
+                  <div class="text-sm font-semibold text-white">ClariCall procesa la voz en tiempo real</div>
+                  <p class="mt-2 text-sm text-amber-100/90">
+                    Realce del habla y reducción de ruido/reverberación para mejorar la inteligibilidad (no solo volumen).
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="rounded-3xl bg-white/5 p-5 ring-1 ring-orange-200/15">
+              <div class="flex items-start gap-4">
+                <div class="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-orange-500/18 font-semibold text-orange-200 ring-1 ring-orange-500/25">3</div>
+                <div>
+                  <div class="text-sm font-semibold text-white">Resultado: menos esfuerzo para entender</div>
+                  <p class="mt-2 text-sm text-amber-100/90">
+                    El usuario percibe menos “¿qué?”/repetición, y vuelve a llamar con más confianza.
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="rounded-3xl bg-white/5 p-5 ring-1 ring-orange-200/15">
+              <div class="flex items-start gap-4">
+                <div class="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-orange-500/18 font-semibold text-orange-200 ring-1 ring-orange-500/25">4</div>
+                <div>
+                  <div class="text-sm font-semibold text-white">Opcional (solo si aporta): 1 botón grande</div>
+                  <p class="mt-2 text-sm text-amber-100/90">
+                    Un único control “Más claro / Normal” para quienes quieran comparar sin entrar en menús.
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="space-y-6">
+          <div class="rounded-3xl bg-white/5 p-6 ring-1 ring-orange-200/15">
+            <h3 class="text-lg font-semibold text-white">Qué medimos en un piloto</h3>
+            <ul class="mt-4 space-y-3 text-sm text-amber-100/90">
+              <li class="flex gap-3">
+                <span class="mt-1 inline-block h-2 w-2 rounded-full bg-cyan-300"></span>
+                ¿Entiende más sin subir el volumen?
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 inline-block h-2 w-2 rounded-full bg-cyan-300"></span>
+                ¿Baja la repetición y la frustración durante la llamada?
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 inline-block h-2 w-2 rounded-full bg-cyan-300"></span>
+                ¿Lo usaría una semana sin ayuda externa?
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 inline-block h-2 w-2 rounded-full bg-cyan-300"></span>
+                ¿Aumenta la frecuencia de llamadas a familia/servicios?
+              </li>
+            </ul>
+          </div>
+
+          <div class="overflow-hidden rounded-3xl ring-1 ring-orange-200/15">
+            <img
+              src="https://img.freepik.com/free-photo/close-up-portrait-senior-woman_23-2149207234.jpg"
+              alt="Retrato de persona mayor"
+              class="h-72 w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR WHOM -->
+    <section id="para-quien" class="border-y border-orange-200/15 bg-white/5">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-semibold tracking-tight text-white">¿Para quién es ClariCall? (spoiler: para el día a día)</h2>
+          <p class="mt-4 text-amber-100/90">
+            Pensado para el “mundo real”: cuando hay dificultad para oír/entender… y además la tecnología complica más de lo que ayuda.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <div class="rounded-3xl bg-[#140806]/45 p-6 ring-1 ring-orange-200/15">
+            <div class="text-sm font-semibold text-white">Personas mayores</div>
+            <p class="mt-2 text-sm text-amber-100/90">
+              Pérdida auditiva leve–moderada o progresiva: “oigo, pero no entiendo bien”.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-[#140806]/45 p-6 ring-1 ring-orange-200/15">
+            <div class="text-sm font-semibold text-white">Baja competencia digital</div>
+            <p class="mt-2 text-sm text-amber-100/90">
+              Rechazo a apps, menús y configuraciones: lo usan si es simple, lo abandonan si es complejo.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-[#140806]/45 p-6 ring-1 ring-orange-200/15">
+            <div class="text-sm font-semibold text-white">Familiares/cuidadores</div>
+            <p class="mt-2 text-sm text-amber-100/90">
+              Quieren una solución estable que funcione sin “soporte técnico” constante.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 overflow-hidden rounded-3xl ring-1 ring-orange-200/15">
+          <img
+            src="https://img.freepik.com/free-photo/long-awaited-gathering-best-friends_1098-13099.jpg"
+            alt="Grupo de personas mayores reunidas"
+            class="h-80 w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-semibold tracking-tight text-white">Preguntas frecuentes</h2>
+        <p class="mt-4 text-amber-100/90">
+          Pensado para dudas típicas de usuarios mayores y de familiares.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-4 lg:grid-cols-2">
+        <details class="group rounded-3xl bg-white/5 p-6 ring-1 ring-orange-200/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-white">
+            ¿Necesita instalar una app o configurar algo?
+            <span class="ml-4 inline-flex rounded-full bg-orange-200/10 px-2 py-1 text-xs text-amber-100/90 ring-1 ring-orange-200/15 group-open:hidden">+</span>
+            <span class="ml-4 hidden rounded-full bg-orange-200/10 px-2 py-1 text-xs text-amber-100/90 ring-1 ring-orange-200/15 group-open:inline-flex">–</span>
+          </summary>
+          <p class="mt-3 text-sm text-amber-100/90">
+            No. El objetivo es “configuración cero”: usarlo como un teléfono normal y obtener claridad automática.
+          </p>
+        </details>
+
+        <details class="group rounded-3xl bg-white/5 p-6 ring-1 ring-orange-200/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-white">
+            ¿Es solo para subir volumen?
+            <span class="ml-4 inline-flex rounded-full bg-orange-200/10 px-2 py-1 text-xs text-amber-100/90 ring-1 ring-orange-200/15 group-open:hidden">+</span>
+            <span class="ml-4 hidden rounded-full bg-orange-200/10 px-2 py-1 text-xs text-amber-100/90 ring-1 ring-orange-200/15 group-open:inline-flex">–</span>
+          </summary>
+          <p class="mt-3 text-sm text-amber-100/90">
+            No. La idea central es mejorar la <span class="font-semibold text-white">inteligibilidad</span> (entender palabras) mediante mejora de voz,
+            no solo aumentar decibelios.
+          </p>
+        </details>
+
+        <details class="group rounded-3xl bg-white/5 p-6 ring-1 ring-orange-200/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-white">
+            ¿Sirve si la persona usa audífonos?
+            <span class="ml-4 inline-flex rounded-full bg-orange-200/10 px-2 py-1 text-xs text-amber-100/90 ring-1 ring-orange-200/15 group-open:hidden">+</span>
+            <span class="ml-4 hidden rounded-full bg-orange-200/10 px-2 py-1 text-xs text-amber-100/90 ring-1 ring-orange-200/15 group-open:inline-flex">–</span>
+          </summary>
+          <p class="mt-3 text-sm text-amber-100/90">
+            Sí. Puede complementar audífonos, especialmente en situaciones donde la llamada suena “sucia” o confusa.
+          </p>
+        </details>
+
+        <details class="group rounded-3xl bg-white/5 p-6 ring-1 ring-orange-200/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-white">
+            ¿Qué validáis en un piloto?
+            <span class="ml-4 inline-flex rounded-full bg-orange-200/10 px-2 py-1 text-xs text-amber-100/90 ring-1 ring-orange-200/15 group-open:hidden">+</span>
+            <span class="ml-4 hidden rounded-full bg-orange-200/10 px-2 py-1 text-xs text-amber-100/90 ring-1 ring-orange-200/15 group-open:inline-flex">–</span>
+          </summary>
+          <p class="mt-3 text-sm text-amber-100/90">
+            Menos repetición, menos esfuerzo mental, más llamadas realizadas (familia, médico, banco) y satisfacción de usuario/familia.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto" class="border-t border-orange-200/15 bg-white/5">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+          <div>
+            <h2 class="text-3xl font-semibold tracking-tight text-white">¿Te interesa? Hablemos</h2>
+            <p class="mt-4 text-amber-100/90">
+              Cuéntanos tu caso (si eres la persona mayor o un familiar). Te respondemos de forma sencilla con los próximos pasos y cómo participar en una prueba.
+            </p>
+
+            <div class="mt-6 rounded-3xl bg-[#140806]/45 p-6 ring-1 ring-orange-200/15">
+              <div class="text-sm font-semibold text-white">Contacto</div>
+              <p class="mt-2 text-sm text-amber-100/90">
+                Email: <a class="font-semibold text-orange-300 hover:text-orange-200" href="mailto:vidal.leino@telefonica.net">vidal.leino@telefonica.net</a>
+              </p>
+              <p class="mt-2 text-xs text-amber-200/60">
+                Si prefieres, también puedes escribir directamente por email. El formulario es opcional.
+              </p>
+            </div>
+
+            <div class="mt-6 overflow-hidden rounded-3xl ring-1 ring-orange-200/15">
+              <img
+                src="https://img.freepik.com/free-photo/modern-seniors-with-smartphone_1098-13055.jpg"
+                alt="Personas mayores usando smartphone"
+                class="h-72 w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-[#140806]/55 p-6 ring-1 ring-orange-200/15">
+            <h3 class="text-lg font-semibold text-white">Formulario</h3>
+            <p class="mt-2 text-sm text-amber-100/90">
+              Cuando lo tengas listo, aquí se conecta el formulario (sin prisa).
+            </p>
+
+            <form id="leadForm" class="mt-6 space-y-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="text-xs font-semibold text-amber-100/90" for="name">Nombre</label>
+                  <input id="name" name="name" required
+                         class="mt-2 w-full rounded-2xl bg-white/5 px-4 py-3 text-sm text-white placeholder:text-amber-200/60 ring-1 ring-orange-200/15 focus:outline-none focus:ring-2 focus:ring-orange-400"
+                         placeholder="Tu nombre" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-amber-100/90" for="email">Email</label>
+                  <input id="email" name="email" type="email" required
+                         class="mt-2 w-full rounded-2xl bg-white/5 px-4 py-3 text-sm text-white placeholder:text-amber-200/60 ring-1 ring-orange-200/15 focus:outline-none focus:ring-2 focus:ring-orange-400"
+                         placeholder="tu@email.com" />
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="text-xs font-semibold text-amber-100/90" for="role">Soy...</label>
+                  <select id="role" name="role" required
+                          class="mt-2 w-full rounded-2xl bg-white/5 px-4 py-3 text-sm text-white ring-1 ring-orange-200/15 focus:outline-none focus:ring-2 focus:ring-orange-400">
+                    <option class="bg-[#140806]" value="" selected disabled>Selecciona una opción</option>
+                    <option class="bg-[#140806]" value="older-adult">Persona mayor</option>
+                    <option class="bg-[#140806]" value="family">Familiar / cuidador</option>
+                    <option class="bg-[#140806]" value="professional">Profesional (salud / social / otros)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="text-xs font-semibold text-amber-100/90" for="country">País / ciudad</label>
+                  <input id="country" name="country"
+                         class="mt-2 w-full rounded-2xl bg-white/5 px-4 py-3 text-sm text-white placeholder:text-amber-200/60 ring-1 ring-orange-200/15 focus:outline-none focus:ring-2 focus:ring-orange-400"
+                         placeholder="Ej.: España, Madrid" />
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="text-xs font-semibold text-amber-100/90" for="hearing">Nivel de dificultad</label>
+                  <select id="hearing" name="hearing"
+                          class="mt-2 w-full rounded-2xl bg-white/5 px-4 py-3 text-sm text-white ring-1 ring-orange-200/15 focus:outline-none focus:ring-2 focus:ring-orange-400">
+                    <option class="bg-[#140806]" value="hears-but-not-understand">Oye pero no entiende</option>
+                    <option class="bg-[#140806]" value="mild">Leve</option>
+                    <option class="bg-[#140806]" value="moderate">Moderada</option>
+                    <option class="bg-[#140806]" value="severe">Severa</option>
+                    <option class="bg-[#140806]" value="unknown">No estoy seguro</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="text-xs font-semibold text-amber-100/90" for="tech">Competencia digital</label>
+                  <select id="tech" name="tech"
+                          class="mt-2 w-full rounded-2xl bg-white/5 px-4 py-3 text-sm text-white ring-1 ring-orange-200/15 focus:outline-none focus:ring-2 focus:ring-orange-400">
+                    <option class="bg-[#140806]" value="low">Baja (sin apps / sin menús)</option>
+                    <option class="bg-[#140806]" value="medium">Media (WhatsApp básico)</option>
+                    <option class="bg-[#140806]" value="high">Alta</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-xs font-semibold text-amber-100/90" for="message">Cuéntanos el caso</label>
+                <textarea id="message" name="message" rows="5"
+                          class="mt-2 w-full rounded-2xl bg-white/5 px-4 py-3 text-sm text-white placeholder:text-amber-200/60 ring-1 ring-orange-200/15 focus:outline-none focus:ring-2 focus:ring-orange-400"
+                          placeholder="Ej.: le cuesta entender llamadas con el médico, no usa apps, se frustra y cuelga..."></textarea>
+              </div>
+
+              <label class="flex items-start gap-3 text-xs text-amber-100/70">
+                <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 rounded border-white/20 bg-orange-200/10 text-cyan-400 focus:ring-orange-400" />
+                Acepto que me contacten para ampliar información sobre ClariCall.
+              </label>
+
+              <button id="submitBtn" type="submit"
+                      class="inline-flex w-full items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-[#140806] hover:from-orange-100 hover:to-amber-100">
+                Enviar
+              </button>
+
+              <p id="formStatus" class="hidden rounded-2xl bg-white/5 p-4 text-sm ring-1 ring-orange-200/15"></p>
+            </form>
+
+            <div class="mt-6 text-xs text-amber-200/60">
+              Si el formulario no está configurado aún, escribe a:
+              <a href="mailto:vidal.leino@telefonica.net" class="font-semibold text-orange-300 hover:text-orange-200">vidal.leino@telefonica.net</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Credits -->
+        <div class="mt-12 text-xs text-amber-200/50">
+          Imágenes: Freepik (enlaces originales para atribución):
+          <div class="mt-2 flex flex-col gap-1">
+            <a class="hover:text-amber-100/70" href="https://www.freepik.com/free-photo/sad-elder-man-home_26191945.htm#fromView=search&page=1&position=0&uuid=d1a98d36-2713-4d90-8f06-522258007f93&query=Personas+mayores+solas" target="_blank" rel="noopener">Sad elder man at home</a>
+            <a class="hover:text-amber-100/70" href="https://www.freepik.com/free-photo/senior-caucasian-man-using-mobile-phone-cafe-ourdoors_3223974.htm#fromView=search&page=1&position=8&uuid=d1a98d36-2713-4d90-8f06-522258007f93&query=Personas+mayores+solas" target="_blank" rel="noopener">Senior man using phone at cafe</a>
+            <a class="hover:text-amber-100/70" href="https://www.freepik.com/free-photo/long-awaited-gathering-best-friends_5399118.htm#fromView=search&page=1&position=3&uuid=84776f1a-cdc8-4371-a261-79eb1e12d61d&query=grupo+de+personas+mayores" target="_blank" rel="noopener">Long-awaited gathering of best friends</a>
+            <a class="hover:text-amber-100/70" href="https://www.freepik.com/free-photo/modern-seniors-with-smartphone_5399074.htm#fromView=search&page=1&position=10&uuid=84776f1a-cdc8-4371-a261-79eb1e12d61d&query=grupo+de+personas+mayores" target="_blank" rel="noopener">Modern seniors with smartphone</a>
+            <a class="hover:text-amber-100/70" href="https://www.freepik.com/free-photo/close-up-portrait-senior-woman_21081250.htm#fromView=search&page=1&position=26&uuid=d1a98d36-2713-4d90-8f06-522258007f93&query=Personas+mayores+solas" target="_blank" rel="noopener">Close-up portrait of senior woman</a>
+            <a class="hover:text-amber-100/70" href="https://www.freepik.com/free-photo/modern-elderly-woman-living-city_13920567.htm#fromView=search&page=1&position=36&uuid=d1a98d36-2713-4d90-8f06-522258007f93&query=Personas+mayores+solas" target="_blank" rel="noopener">Modern elderly woman living in the city</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-orange-200/15 bg-[#140806]">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="text-sm font-semibold text-white">ClariCall</div>
+            <div class="mt-1 text-xs text-amber-200/60">Llamadas claras, sin configuración.</div>
+          </div>
+          <div class="text-xs text-amber-200/60">
+            Contacto: <a class="font-semibold text-orange-300 hover:text-orange-200" href="mailto:vidal.leino@telefonica.net">vidal.leino@telefonica.net</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ==============================
+    // 1) Menú móvil
+    // ==============================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Cierra el menú móvil al navegar
+    mobileMenu?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ==============================
+    // 2) Formulario (endpoint pendiente)
+    // ==============================
+    // 🔴 Pega aquí tu endpoint real cuando lo tengas:
+    // Ejemplo: "https://formspree.io/f/xxxxxx" o un webhook de Make/n8n
+    const FORM_ENDPOINT = ""; // <-- REEMPLAZA ESTE VALOR
+
+    const form = document.getElementById('leadForm');
+    const statusEl = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function setStatus(message, type = "info") {
+      statusEl.classList.remove('hidden');
+      statusEl.classList.remove('text-green-200', 'text-red-200', 'text-amber-100/90');
+      if (type === "success") statusEl.classList.add('text-green-200');
+      else if (type === "error") statusEl.classList.add('text-red-200');
+      else statusEl.classList.add('text-amber-100/90');
+      statusEl.textContent = message;
+    }
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Si no hay endpoint, no rompemos nada: mostramos instrucciones claras
+      if (!FORM_ENDPOINT || FORM_ENDPOINT.trim().length < 10) {
+        setStatus(
+          "El formulario aún no tiene endpoint configurado. Escribe directamente a vidal.leino@telefonica.net o pega el endpoint en el código (FORM_ENDPOINT).",
+          "error"
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) throw new Error("Request failed");
+
+        form.reset();
+        setStatus("¡Gracias! Hemos recibido tu solicitud. Te contactaremos pronto.", "success");
+      } catch (err) {
+        setStatus("No se pudo enviar el formulario. Prueba más tarde o escribe a vidal.leino@telefonica.net", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar";
+      }
+    });
+  </script>
+</body>
+</html>
